@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issue Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card-open {
+            border-top: 5px solid #22c55e;
+        }
+
+        .card-closed {
+            border-top: 5px solid #a855f7;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen w-1280 mx-auto">
+
+    <div id="login-page" class="flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="card w-full max-w-sm bg-base-100 shadow-2xl p-8">
+            <div class="text-center mb-6">
+                <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Logo" class="w-16 mx-auto mb-4">
+                <h1 class="text-2xl font-bold">Welcome Back</h1>
+                <p class="text-sm text-gray-500">Sign in to manage issues</p>
+            </div>
+            <div class="form-control gap-4">
+                <input type="text" id="username" placeholder="Username" class="input input-bordered" />
+                <input type="password" id="password" placeholder="Password" class="input input-bordered" />
+                <button onclick="handleLogin()" class="btn btn-primary w-full">Sign In</button>
+            </div>
+            <div class="mt-6 p-4 bg-base-200 rounded-lg text-xs">
+                <p><strong>Demo Credential:</strong></p>
+                <p>User: admin | Pass: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-page" class="hidden">
+        <nav class="navbar bg-base-100 px-4 md:px-12">
+            <div class="flex-1">
+                <a class="text-xl font-bold flex items-center gap-2">
+                    <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="w-8"> All Issue
+                </a>
+            </div>
+            <div class="flex-none gap-2">
+                <div class="join">
+                    <input id="search-input" type="text" placeholder="Search issues..."
+                        class="input input-bordered join-item input-sm md:input-md" />
+                    <button onclick="handleSearch()" class="btn btn-primary join-item btn-sm md:btn-md">Search</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-4 md:p-12">
+            <div class="bg-white rounded-lg shadow p-4 mb-6 tabs flex flex-start tabs-boxed bg-transparent"
+                id="tab-container">
+                <button class="tab tab-active" onclick="filterIssues('all', this)">All</button>
+                <button class="tab" onclick="filterIssues('open', this)">Open</button>
+                <button class="tab" onclick="filterIssues('closed', this)">Closed</button>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="tabs tabs-boxed bg-transparent" id="tab-container">
+                        <div class="flex">
+                            <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Logo" class="w-6 h-6">
+                            <span class="ml-2 font-bold text-lg"><span id="open-count">0</span> Open, <span id="closed-count">0</span> Closed</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 text-md font-medium">
+                        <span class="text-green-600">● Open</span>
+                        <span class="text-purple-600">● Closed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loader" class="hidden flex justify-center my-20">
+                <span class="loading loading-spinner loading-lg text-primary"></span>
+            </div>
+
+            <div id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            </div>
+        </main>
+    </div>
+
+    <dialog id="issue_modal" class="modal">
+        <div class="modal-box w-11/12 max-w-3xl">
+            <h3 id="modal-title" class="font-bold text-2xl"></h3>
+            <div id="modal-body" class="py-4 space-y-2"></div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="job.js"></script>
+</body>
+
+</html>
